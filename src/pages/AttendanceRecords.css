@@ -1,0 +1,911 @@
+/* ========================================= */
+/* 1. Desktop & Base Styles (Default) */
+/* ========================================= */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #000000;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+  width: 280px;
+  background: #f8f9fa;
+  color: #333333;
+  transition: width 0.3s ease; /* Animate width only */
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+  position: fixed; /* Pinned to the left side */
+  height: 100vh;
+  z-index: 1000;
+}
+
+.sidebar.closed {
+  width: 80px;
+}
+
+.sidebar-header {
+  padding: 32px 20px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  background: #ffffff;
+}
+
+.sidebar-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.sidebar-header h2 {
+  display: none;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+  gap: 16px;
+  color: #495057;
+  user-select: none;
+}
+
+.nav-item:hover {
+  background-color: #e9ecef;
+  color: #000000;
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  background-color: #ffffff;
+  border-left-color: #495057;
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.nav-item:hover .nav-icon {
+  opacity: 0.9;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  filter: brightness(0);
+}
+
+.nav-label {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: 1;
+  transition: font-weight 0.2s ease;
+}
+
+.nav-item.active .nav-label {
+  font-weight: 600;
+  color: #000000;
+}
+
+.sidebar.closed .nav-label {
+  display: none;
+}
+
+.notification-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ff4444;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* --- Main Content Styles --- */
+/* This is the key fix for your layout. */
+/* All your pages must be wrapped in a <main className="main-content"> */
+.main-content {
+  flex: 1;
+  margin-left: 280px; /* Pushes content away from the fixed sidebar */
+  transition: margin-left 0.3s ease;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.closed ~ .main-content {
+  margin-left: 80px;
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e9ecef;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+}
+
+.main-header h1 {
+  margin: 0;
+  color: #212529;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Search Container */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px 14px;
+  gap: 10px;
+  transition: all 0.2s ease;
+  min-width: 280px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.search-container:focus-within {
+  border-color: #495057;
+  box-shadow: 0 0 0 3px rgba(73, 80, 87, 0.1);
+}
+
+.search-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.6;
+}
+
+.search-input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 14px;
+  color: #212529;
+  width: 100%;
+  flex: 1;
+}
+
+.search-input::placeholder {
+  color: #6c757d;
+}
+
+/* Notification Button */
+.notification-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-btn:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+}
+
+.bell-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ff4444;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  border: 2px solid #ffffff;
+}
+
+/* User Profile with Dropdown */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid #e9ecef;
+  position: relative;
+  background: #ffffff;
+}
+
+.user-profile:hover {
+  background-color: #e9ecef;
+  transform: scale(1.02);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e9ecef;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #212529;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  color: #6c757d;
+  transition: transform 0.2s ease;
+  margin-left: 4px;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  z-index: 1000;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.dropdown-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+.dropdown-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212529;
+  flex: 1;
+}
+
+/* --- Page-Specific Content (AttendanceRecords) --- */
+.content-area {
+  padding: 32px;
+  flex: 1;
+  background-color: #f8f9fa;
+}
+
+.attendance-container {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.component-header {
+  margin-bottom: 32px;
+}
+
+.component-header h2 {
+  margin: 0 0 8px 0;
+  color: #212529;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.component-header p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 16px;
+}
+
+/* Filter Options */
+.filters-section {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.filters-section h3 {
+  margin: 0 0 20px 0;
+  color: #212529;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.filter-input,
+.filter-select {
+  padding: 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: #495057;
+  box-shadow: 0 0 0 3px rgba(73, 80, 87, 0.1);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-primary {
+  background: #495057;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #343a40;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #495057;
+  border: 1px solid #e9ecef;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #f8f9fa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Records Section */
+.records-section h3 {
+  margin: 0 0 20px 0;
+  color: #212529;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.records-table {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow-x: auto; /* Always allow scroll if needed */
+  border: 1px solid #e9ecef;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #f8f9fa;
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #e9ecef;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f8f9fa;
+  color: #212529;
+}
+
+tr:hover {
+  background: #f8f9fa;
+}
+
+.student-id {
+  font-weight: 600;
+  color: #495057;
+  font-family: 'Courier New', monospace;
+}
+
+.student-name {
+  font-weight: 500;
+}
+
+.attendance-date,
+.attendance-time {
+  color: #6c757d;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.present {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-badge.late {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-badge.absent {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+
+/* ========================================= */
+/* 2. Responsive Design (Desktop-to-Mobile) */
+/* ========================================= */
+
+/* --- Tablet (Portrait) --- */
+@media (max-width: 1024px) {
+  .header-right {
+    gap: 16px;
+  }
+  
+  .content-area {
+    padding: 24px;
+  }
+  
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for filters */
+  }
+  
+  .attendance-container {
+    padding: 24px;
+  }
+}
+
+/* --- Mobile (Landscape & Portrait) --- */
+@media (max-width: 768px) {
+  /* Switch to Off-Canvas Sidebar */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease; /* Animate transform */
+    width: 280px; /* Reset width for flyout */
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  /* Remove .closed behavior on mobile */
+  .sidebar.closed {
+    transform: translateX(-100%);
+    width: 280px;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px;
+    min-height: 100px;
+  }
+
+  .sidebar-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Main content takes full width */
+  .main-content {
+    margin-left: 0 !important;
+    padding: 16px;
+  }
+
+  .main-header {
+    flex-direction: column; /* Stack header items */
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .header-left, .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .search-container {
+    min-width: 200px;
+    flex: 1;
+  }
+
+  .content-area {
+    padding: 16px;
+  }
+  
+  .attendance-container {
+    padding: 20px;
+  }
+  
+  .filters-grid {
+    grid-template-columns: 1fr; /* 1 column for filters */
+  }
+  
+  .filter-actions {
+    flex-direction: column; /* Stack buttons */
+    align-items: stretch;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+  
+  table {
+    min-width: 600px; /* Force table scroll */
+  }
+  
+  .component-header h2 {
+    font-size: 20px;
+  }
+  
+  .component-header p {
+    font-size: 14px;
+  }
+
+  .user-name {
+    display: none; /* Hide "Admin" text */
+  }
+
+  .profile-dropdown {
+    right: -50%;
+    min-width: 180px;
+  }
+}
+
+/* --- Small Mobile --- */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 12px;
+  }
+
+  .main-header {
+    padding: 12px 16px;
+  }
+
+  .main-header h1 {
+    font-size: 24px;
+  }
+
+  .search-container {
+    min-width: 160px;
+  }
+
+  .header-right {
+    gap: 12px;
+  }
+
+  .content-area {
+    padding: 12px;
+  }
+
+  .attendance-container {
+    padding: 16px;
+  }
+  
+  th, td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+  
+  .status-badge {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  
+  .filters-section h3,
+  .records-section h3 {
+    font-size: 16px;
+  }
+  
+  .filter-input,
+  .filter-select {
+    padding: 10px;
+    font-size: 13px;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .sidebar-header {
+    padding: 20px 15px;
+    min-height: 80px;
+  }
+
+  .sidebar-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .profile-dropdown {
+    right: -80%;
+    min-width: 160px;
+  }
+
+  .nav-item {
+    padding: 14px 16px;
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* ========================================= */
+/* 3. Other & Utility Styles */
+/* ========================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+tr {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Loading state for buttons */
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary:disabled:hover,
+.btn-secondary:disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Focus states for accessibility */
+.btn-primary:focus,
+.btn-secondary:focus,
+.menu-toggle:focus,
+.notification-btn:focus,
+.user-profile:focus {
+  outline: 2px solid #495057;
+  outline-offset: 2px;
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  outline: none; /* Handled by .search-container:focus-within */
+}
+
+/* Print styles */
+@media print {
+  .sidebar,
+  .main-header {
+    display: none;
+  }
+  
+  .main-content {
+    margin-left: 0 !important;
+    padding: 0;
+  }
+  
+  .content-area {
+    padding: 0;
+  }
+  
+  .attendance-container {
+    box-shadow: none;
+    border: 1px solid #000;
+    padding: 20px;
+  }
+  
+  .filters-section {
+    display: none;
+  }
+  
+  .records-table {
+    box-shadow: none;
+    border: 1px solid #000;
+    overflow: visible;
+  }
+
+  table {
+    min-width: auto;
+  }
+  
+  .status-badge {
+    border: 1px solid #000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+/* Scrollbar styling for table */
+.records-table::-webkit-scrollbar {
+  height: 8px;
+}
+
+.records-table::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.records-table::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.records-table::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

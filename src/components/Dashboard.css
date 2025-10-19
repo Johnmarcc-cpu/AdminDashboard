@@ -1,0 +1,719 @@
+/* Base & Mobile Styles (Mobile-First) */
+/* ========================================= */
+/* Default styles are for screens < 600px */
+
+.dashboard-container {
+  display: flex;
+  flex-direction: column; /* Stack sidebar and content on mobile */
+  min-height: 100vh;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #000000;
+}
+
+/* --- Sidebar Styles --- */
+.sidebar {
+  width: 280px; /* Full width for the fly-out menu */
+  background: #f8f9fa;
+  color: #333333;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+
+  /* Mobile Off-Canvas Logic */
+  position: fixed;
+  height: 100%;
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* This class is for desktop, so it does nothing on mobile */
+.sidebar.closed {
+  width: 280px; /* N/A on mobile */
+}
+
+.sidebar-header {
+  padding: 20px 15px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  /* * FIXED: Aligns logo and title to the left in the 280px-wide fly-out. */
+  justify-content: flex-start;
+  gap: 16px;
+  min-height: 80px;
+  background: #ffffff;
+}
+
+.sidebar-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0; /* Prevent logo from shrinking */
+}
+
+.sidebar-header h2 {
+  /* * FIXED: Shows the title by default on mobile and in the desktop 'open' state. */
+  display: block;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #212529;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+  gap: 16px;
+  color: #495057;
+  user-select: none;
+}
+
+.nav-item:hover {
+  background-color: #e9ecef;
+  color: #000000;
+  transform: translateX(2px);
+}
+
+.nav-item.active {
+  background-color: #ffffff;
+  border-left-color: #495057;
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.nav-item:hover .nav-icon {
+  opacity: 0.9;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
+  filter: brightness(0);
+}
+
+.nav-label {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: 1;
+  transition: font-weight 0.2s ease;
+  display: block; /* Labels are visible in the mobile fly-out */
+}
+
+.nav-item.active .nav-label {
+  font-weight: 600;
+  color: #000000;
+}
+
+.notification-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #ff4444;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --- Main Content Styles --- */
+.main-content {
+  flex: 1;
+  padding: 16px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin-left: 0; /* Full width on mobile */
+  transition: margin-left 0.3s ease; /* For desktop transition */
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  /* Mobile layout: stacked */
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  color: #6c757d;
+  display: flex; /* Always visible on mobile to open menu */
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+}
+
+.main-header h1 {
+  margin: 0;
+  color: #212529;
+  font-size: 24px; /* Slightly smaller for mobile */
+  font-weight: 700;
+}
+
+/* Search Container */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px 14px;
+  gap: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  /* Mobile layout: full width at bottom of header */
+  min-width: 100%;
+  order: 3;
+}
+
+.search-container:focus-within {
+  border-color: #495057;
+  box-shadow: 0 0 0 3px rgba(73, 80, 87, 0.1);
+}
+
+.search-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.6;
+}
+
+.search-input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 14px;
+  color: #212529;
+  width: 100%;
+  flex: 1;
+}
+
+.search-input::placeholder {
+  color: #6c757d;
+}
+
+/* Notification Button */
+.notification-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-btn:hover {
+  background-color: #e9ecef;
+  transform: scale(1.05);
+}
+
+.bell-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ff4444;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  border: 2px solid #ffffff;
+}
+
+/* User Profile with Dropdown */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px; /* Smaller padding on mobile */
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid #e9ecef;
+  position: relative;
+  background: #ffffff;
+}
+
+.user-profile:hover {
+  background-color: #e9ecef;
+  transform: scale(1.02);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e9ecef;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #212529;
+  font-size: 14px;
+  white-space: nowrap;
+  display: none; /* Hidden on mobile */
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  color: #6c757d;
+  transition: transform 0.2s ease;
+  margin-left: 4px;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  z-index: 1000;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.dropdown-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+.dropdown-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212529;
+  flex: 1;
+}
+
+/* --- Stats Section --- */
+.stats-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  margin: 0 0 24px 0;
+  color: #212529;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr; /* Single column on mobile */
+}
+
+.stat-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.stat-header h3 {
+  margin: 0;
+  color: #6c757d;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-percentage {
+  background: #6c757d;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #212529;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.stat-trend {
+  color: #6c757d;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --- Quick Actions --- */
+.quick-actions-section {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20px;
+  flex-direction: column; /* Stacked on mobile */
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 2px solid #6c757d;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  width: 100%; /* Full width on mobile */
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.action-btn.primary {
+  background: #6c757d;
+  color: #ffffff;
+}
+
+.action-btn.primary:hover {
+  background: #495057;
+  border-color: #495057;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn.secondary {
+  background: #ffffff;
+  color: #495057;
+}
+
+.action-btn.secondary:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ========================================= */
+/* Breakpoint 1: Portrait Tablets */
+/* (min-width: 600px) */
+/* ========================================= */
+@media (min-width: 600px) {
+  .main-header {
+    flex-direction: row; /* Un-stack the header */
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .header-left,
+  .header-right {
+    width: auto;
+  }
+
+  .header-right {
+    flex-grow: 1;
+    justify-content: flex-end;
+  }
+
+  .search-container {
+    min-width: 280px;
+    width: auto;
+    order: 0; /* Reset order */
+  }
+
+  .main-header h1 {
+    font-size: 28px;
+  }
+
+  .section-title {
+    font-size: 22px;
+  }
+}
+
+/* ========================================= */
+/* Breakpoint 2: Landscape Tablets */
+/* (min-width: 768px) */
+/* ========================================= */
+@media (min-width: 768px) {
+  .main-content {
+    padding: 24px;
+  }
+
+  /* Show 2 stats cards side-by-side */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    padding: 28px;
+  }
+
+  .stat-value {
+    font-size: 36px;
+  }
+
+  /* Un-stack action buttons */
+  .action-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    min-width: 280px;
+    width: auto;
+    font-size: 16px;
+  }
+
+  .action-btn-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .profile-dropdown {
+    min-width: 180px;
+  }
+}
+
+/* ========================================= */
+/* Breakpoint 3: Desktop */
+/* (min-width: 1024px) */
+/* ========================================= */
+@media (min-width: 1024px) {
+  .dashboard-container {
+    flex-direction: row; /* Main layout change: Row */
+  }
+
+  /* --- Sidebar Desktop Logic --- */
+  .sidebar {
+    position: relative; /* Pin to the side */
+    transform: none;
+    width: 280px;
+    transition: width 0.3s ease; /* Animate width only */
+  }
+
+  /* This class now controls the *desktop* collapsed state */
+  .sidebar.closed {
+    width: 80px;
+  }
+
+  /* This class is for mobile, so disable its effect on desktop */
+  .sidebar.open {
+    transform: none;
+  }
+
+  .sidebar.closed .nav-label {
+    display: none;
+  }
+
+  .sidebar-header {
+    padding: 32px 20px;
+    min-height: 120px;
+    transition: padding 0.3s ease;
+  }
+
+  .sidebar-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .sidebar-header h2 {
+    transition: opacity 0.2s ease;
+  }
+
+  /* --- FIX: Styles for CLOSED Desktop Sidebar Header --- */
+  .sidebar.closed .sidebar-header {
+    /**
+     * FIXED: This centers the content (the logo) and removes
+     * horizontal padding. The 80px logo now fits
+     * perfectly inside the 80px sidebar.
+     */
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .sidebar.closed .sidebar-header h2 {
+    /* FIXED: This hides the title when the sidebar is collapsed */
+    display: none;
+    opacity: 0;
+  }
+  /* --- End of Fix --- */
+
+  /* --- Main Content Desktop Logic --- */
+  .main-content {
+    margin-left: 280px; /* Make space for the open sidebar */
+    padding: 32px;
+  }
+
+  /* Sibling selector: when sidebar has .closed, shrink main content margin */
+  .sidebar.closed + .main-content {
+    margin-left: 80px;
+  }
+
+  .main-header {
+    flex-wrap: nowrap; /* Ensure header items never wrap on desktop */
+  }
+
+  .header-right {
+    gap: 20px;
+    flex-grow: 0; /* Don't grow to fill space */
+  }
+
+  /* Show the user name on desktop */
+  .user-name {
+    display: block;
+  }
+
+  .user-profile {
+    padding: 8px 16px;
+  }
+
+  /* Use auto-fit for a fully responsive grid on large screens */
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+}
