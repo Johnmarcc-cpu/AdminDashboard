@@ -6,16 +6,6 @@ export interface Student {
   class: string;
   status: 'active' | 'inactive';
 }
-
-export interface Instructor {
-  id: string;
-  name: string;
-  email: string;
-  department: string;
-  courses: string[];
-  status: 'active' | 'inactive';
-}
-
 export interface AttendanceRecord {
   id: string;
   date: string;

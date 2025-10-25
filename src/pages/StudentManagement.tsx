@@ -11,7 +11,6 @@ import dashboardIcon from '../assets/Dashboard.png';
 import qrIcon from '../assets/qrCode.png';
 import recordsIcon from '../assets/Record.png';
 import studentsIcon from '../assets/Students.png';
-import instructorsIcon from '../assets/Instructor.png';
 import settingsIcon from '../assets/Settings.png';
 import profileIcon from '../assets/User.png';
 import logoutIcon from '../assets/Logout.png';
@@ -56,7 +55,7 @@ const StudentManagement: React.FC = () => {
         { id: 'qr', label: 'Generate QR Code', icon: qrIcon, path: '/generate-qr' },
         { id: 'records', label: 'Attendance Records', icon: recordsIcon, path: '/attendance-records' },
         { id: 'students', label: 'Student Management', icon: studentsIcon, path: '/student-management' },
-        { id: 'instructors', label: 'Instructor Management', icon: instructorsIcon, path: '/instructor-management' },
+  
         { id: 'settings', label: 'Settings', icon: settingsIcon, path: '/settings' }
     ];
 
